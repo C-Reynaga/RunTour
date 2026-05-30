@@ -1,0 +1,61 @@
+{
+  "expo": {
+    "name": "RunTour",
+    "slug": "runtour",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0f172a"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.runtour.app",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "RunTour needs your location to guide you along the running route.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "RunTour needs your location to guide you along the running route, even when the screen is locked.",
+        "UIBackgroundModes": ["location", "audio"]
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0f172a"
+      },
+      "package": "com.runtour.app",
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "FOREGROUND_SERVICE"
+      ],
+      "googleServicesFile": "./google-services.json"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "RunTour needs your location to guide you along the running route.",
+          "locationWhenInUsePermission": "RunTour needs your location to guide you along the running route.",
+          "isIosBackgroundLocationEnabled": true,
+          "isAndroidBackgroundLocationEnabled": true
+        }
+      ],
+      [
+        "react-native-maps",
+        {
+          "googleMapsApiKey": "$(EXPO_PUBLIC_GOOGLE_MAPS_API_KEY)"
+        }
+      ]
+    ],
+    "scheme": "runtour",
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
